@@ -1,0 +1,102 @@
+:root {
+  --asphalt: #1c2530;
+  --asphalt-2: #2d3948;
+  --taxi: #f2b705;
+  --taxi-dark: #8a6500;
+  --paper: #f2f5f8;
+  --white: #ffffff;
+  --line: #cfd8e1;
+  --error: #b3261e;
+  --radius: 10px;
+  --font-head: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; font-family: var(--font-body); color: var(--asphalt); background: var(--paper); line-height: 1.6; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; margin: 0 0 .6rem; }
+h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); }
+h2 { font-size: 2.2rem; }
+h3 { font-size: 1.6rem; }
+a { color: var(--asphalt-2); }
+:focus-visible { outline: 3px solid var(--taxi); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; background: var(--taxi); padding: .5rem 1rem; z-index: 20; }
+.skip:focus { left: 8px; top: 8px; }
+
+/* Header / navigation */
+.site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: .7rem 1.5rem; background: var(--asphalt); }
+.brand { font-family: var(--font-head); font-weight: 700; font-size: 1.7rem; color: var(--taxi); text-decoration: none; }
+nav { display: flex; gap: 1.4rem; }
+nav a { color: var(--white); text-decoration: none; font-weight: 500; padding: .3rem 0; border-bottom: 2px solid transparent; }
+nav a:hover, nav a:focus-visible { border-color: var(--taxi); }
+.menu-btn { display: none; background: none; color: var(--white); border: 1px solid var(--white); border-radius: 6px; padding: .4rem .8rem; font: inherit; cursor: pointer; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; padding: 4rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+.hero p { max-width: 55ch; font-size: 1.1rem; }
+.hero-card { background: var(--asphalt); border-radius: var(--radius); height: 240px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.road { position: absolute; left: 0; right: 0; top: 62%; height: 6px; background: repeating-linear-gradient(90deg, var(--taxi) 0 30px, transparent 30px 60px); }
+.car { font-size: 6rem; transform: scaleX(-1); margin-bottom: 30px; animation: drive 1.2s ease-out both; }
+@keyframes drive { from { transform: translateX(-120px) scaleX(-1); opacity: 0; } to { transform: translateX(0) scaleX(-1); opacity: 1; } }
+.note { font-size: .9rem; color: #4b5a6a; }
+
+/* Buttons */
+.btn { display: inline-block; background: var(--taxi); color: var(--asphalt); border: 2px solid var(--taxi); border-radius: 8px; padding: .7rem 1.4rem; font: 600 1rem var(--font-body); text-decoration: none; cursor: pointer; }
+.btn:hover { background: #ffc61a; }
+.btn.ghost { background: transparent; border-color: var(--asphalt); }
+.btn.ghost:hover { background: var(--asphalt); color: var(--white); }
+
+/* Booking */
+.book, .info { max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem; }
+.steps { list-style: none; display: flex; gap: .5rem; padding: 0; margin: 1rem 0 1.5rem; flex-wrap: wrap; }
+.steps li { flex: 1; min-width: 120px; padding: .5rem .7rem; border-top: 4px solid var(--line); color: #4b5a6a; font-weight: 500; font-size: .95rem; }
+.steps li.active { border-color: var(--taxi); color: var(--asphalt); font-weight: 600; }
+.steps li.done { border-color: var(--asphalt-2); color: var(--asphalt); }
+.panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; }
+.panel[hidden] { display: none; }
+.field { margin-bottom: 1.1rem; }
+label { display: block; font-weight: 600; margin-bottom: .3rem; }
+input[type=text] { width: 100%; padding: .75rem .9rem; font: inherit; border: 2px solid var(--line); border-radius: 8px; }
+input[type=text]:focus { border-color: var(--asphalt-2); }
+input.invalid { border-color: var(--error); }
+.error { color: var(--error); font-size: .92rem; margin: .3rem 0 0; min-height: 1.2em; }
+.trip-line { color: #4b5a6a; margin-top: 0; }
+
+/* Cab cards */
+.cabs { display: grid; gap: .8rem; margin: 1rem 0; }
+.cab { display: flex; align-items: center; gap: 1rem; text-align: left; width: 100%; background: var(--white); border: 2px solid var(--line); border-radius: var(--radius); padding: .9rem 1rem; font: inherit; cursor: pointer; }
+.cab:hover { border-color: var(--asphalt-2); }
+.cab[aria-checked="true"] { border-color: var(--taxi); background: #fff8e0; box-shadow: inset 5px 0 0 var(--taxi); }
+.cab .icon { font-size: 2rem; }
+.cab .meta { flex: 1; }
+.cab .name { font-family: var(--font-head); font-size: 1.4rem; font-weight: 700; display: block; }
+.cab .desc { font-size: .92rem; color: #4b5a6a; }
+.cab .rate { font-weight: 600; white-space: nowrap; text-align: right; font-size: .92rem; }
+.fare-box { display: flex; justify-content: space-between; align-items: center; background: var(--asphalt); color: var(--white); border-radius: var(--radius); padding: 1rem 1.2rem; }
+.fare-box strong { font-family: var(--font-head); font-size: 1.9rem; color: var(--taxi); }
+.actions { display: flex; gap: .8rem; justify-content: space-between; margin-top: 1.2rem; flex-wrap: wrap; }
+
+/* Summary */
+.summary { display: grid; grid-template-columns: 9rem 1fr; gap: .6rem 1rem; margin: 1rem 0; }
+.summary dt { font-weight: 600; color: #4b5a6a; }
+.summary dd { margin: 0; font-weight: 500; }
+.confirm { border-left: 6px solid var(--taxi); }
+
+.info p { max-width: 65ch; }
+.site-footer { text-align: center; padding: 1.5rem; background: var(--asphalt); color: #c5d0db; font-size: .9rem; }
+
+/* FR-09 Responsive */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding: 2.5rem 1.2rem; }
+  .menu-btn { display: block; }
+  nav { display: none; width: 100%; flex-direction: column; gap: .2rem; padding-top: .6rem; }
+  nav.open { display: flex; }
+  .cab { flex-wrap: wrap; }
+  .cab .rate { text-align: left; width: 100%; }
+  .summary { grid-template-columns: 1fr; gap: .1rem; }
+  .summary dd { margin-bottom: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .car { animation: none; }
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickCab – Online Cab Booking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#book">Skip to booking</a>
+
+  <!-- FR-08 Navigation -->
+  <header class="site-header">
+    <a class="brand" href="#home">QuickCab</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#book">Book a Cab</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- FR-01 Homepage -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <h1>Your ride, booked in three steps.</h1>
+        <p>Enter your pickup and destination, choose a Mini, Sedan or SUV, and see your estimated fare before you confirm.</p>
+        <a class="btn" href="#book">Book a cab</a>
+        <p class="note">This is a demo prototype. Fares and bookings are for illustration only.</p>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="road"></div>
+        <div class="car">🚕</div>
+      </div>
+    </section>
+
+    <!-- FR-02 to FR-07 Booking -->
+    <section id="book" class="book">
+      <h2>Book a cab</h2>
+
+      <ol class="steps" aria-label="Booking progress">
+        <li id="stepInd1" class="active">Trip details</li>
+        <li id="stepInd2">Choose cab</li>
+        <li id="stepInd3">Summary</li>
+        <li id="stepInd4">Confirmation</li>
+      </ol>
+
+      <!-- Step 1: Trip details (FR-02, FR-03) -->
+      <form id="tripForm" class="panel" novalidate>
+        <h3>Where are you going?</h3>
+        <div class="field">
+          <label for="pickup">Pickup location</label>
+          <input type="text" id="pickup" name="pickup" placeholder="e.g. Shivajinagar, Pune" autocomplete="off" aria-describedby="pickupErr">
+          <p class="error" id="pickupErr" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="destination">Destination</label>
+          <input type="text" id="destination" name="destination" placeholder="e.g. Pune Airport" autocomplete="off" aria-describedby="destErr">
+          <p class="error" id="destErr" role="alert"></p>
+        </div>
+        <p class="error" id="formErr" role="alert"></p>
+        <button type="submit" class="btn">Find cabs</button>
+      </form>
+
+      <!-- Step 2: Cab selection + fare (FR-04, FR-05) -->
+      <div id="cabStep" class="panel" hidden>
+        <h3>Choose your cab</h3>
+        <p class="trip-line" id="tripLine"></p>
+        <div class="cabs" id="cabList" role="radiogroup" aria-label="Cab categories"></div>
+        <div class="fare-box" aria-live="polite">
+          <span>Estimated fare</span>
+          <strong id="fareValue">Select a cab</strong>
+        </div>
+        <p class="error" id="cabErr" role="alert"></p>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="backToTrip">Edit trip</button>
+          <button type="button" class="btn" id="toSummary">Review booking</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Summary (FR-06) -->
+      <div id="summaryStep" class="panel" hidden>
+        <h3>Review your booking</h3>
+        <dl class="summary">
+          <dt>Pickup</dt><dd id="sumPickup"></dd>
+          <dt>Destination</dt><dd id="sumDest"></dd>
+          <dt>Cab category</dt><dd id="sumCab"></dd>
+          <dt>Estimated fare</dt><dd id="sumFare"></dd>
+        </dl>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="backToCabs">Back</button>
+          <button type="button" class="btn" id="confirmBtn">Confirm booking</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Confirmation (FR-07) -->
+      <div id="confirmStep" class="panel confirm" hidden aria-live="polite">
+        <h3>Booking confirmed</h3>
+        <p id="confirmMsg"></p>
+        <p class="note">Demo only: no real cab has been assigned and nothing has been saved.</p>
+        <button type="button" class="btn" id="newBooking">Book another cab</button>
+      </div>
+    </section>
+
+    <section id="about" class="info">
+      <h2>About us</h2>
+      <p>QuickCab is a student project built by our group to practise HTML, CSS and JavaScript. It shows how a cab-booking website looks and behaves, from entering a trip to seeing a confirmation. It has no backend, database, GPS or payment service.</p>
+    </section>
+
+    <section id="contact" class="info">
+      <h2>Contact</h2>
+      <p>Questions about this project? Reach the team at <a href="mailto:team@quickcab.example">team@quickcab.example</a>.</p>
+      <p>Team: Jordan Ranjan, Shreshtha Holkar, Sanskar Mali, Payal Kagade, Suryapratap Patil.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">© QuickCab demo project · Frontend only</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
