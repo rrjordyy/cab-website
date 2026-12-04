@@ -22,9 +22,9 @@ xdg-open index.html      # Linux
 
 If you host it (for example on **GitHub Pages**), replace this section with your live URL:
 
-```
+
 [https://quickcabbookings.netlify.app/](https://quickcabbookings.netlify.app/)
-```
+
 
 ---
 
